@@ -6,247 +6,353 @@
 <title>Zihao Guo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0e1014;
-    --bg-soft:#161922;
-    --ink:#e8eaf0;
-    --ink-dim:#9aa0ad;
-    --ink-faint:#5c6270;
-    --line:#252934;
-    --accent:#7dd3c0;
-    --accent-deep:#4fa896;
-    --r:10px;
+    --canvas:#F6F1E7;
+    --ink:#2B2F4A;
+    --ink-dim:#5B5F77;
+    --line:rgba(43,47,74,.16);
+    --ultra:#34509E;
+    --sky:#8DB3DE;
+    --rose:#E7A3A0;
+    --sun:#F1C65B;
+    --sage:#9DBBA3;
+    --lilac:#B4A5D2;
+    --madder:#C4462B;
+    --night:#252A45;
+    --serif:'Fraunces',Georgia,serif;
+    --measure:680px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    background:var(--bg);
+    background-color:var(--canvas);
     color:var(--ink);
-    font-family:'Inter',sans-serif;
+    font-family:'Jost',sans-serif;
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  ::selection{background:var(--accent);color:#0e1014}
+  ::selection{background:var(--sun);color:var(--ink)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ultra);outline-offset:3px}
 
-  /* ambient gradient */
-  .ambient{
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(900px 600px at 78% -5%, rgba(125,211,192,0.10), transparent 60%),
-      radial-gradient(700px 500px at 8% 100%, rgba(79,168,150,0.07), transparent 55%);
-  }
+  /* flat colour until the brushwork is painted in */
+  [data-paint]{background-size:100% 100%;background-repeat:no-repeat}
+  [data-paint="rose"]{background-color:var(--rose)}
+  [data-paint="sky"]{background-color:var(--sky)}
+  [data-paint="sun"]{background-color:var(--sun)}
+  [data-paint="sage"]{background-color:var(--sage)}
+  [data-paint="lilac"]{background-color:var(--lilac)}
+  [data-paint="ultra"]{background-color:var(--ultra)}
+  [data-paint="madder"]{background-color:var(--madder)}
+  [data-paint="night"]{background-color:var(--night)}
+  [data-hover-paint]:hover{background-image:var(--hover-paint);background-size:100% 100%}
 
-  .wrap{max-width:880px;margin:0 auto;padding:0 28px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  @media(max-width:640px){.wrap{padding:0 16px}}
 
   /* nav */
   nav{
     position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(12px);
-    background:rgba(14,16,20,0.72);
+    background:rgba(246,241,231,.84);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:.2px}
-  .navlinks{display:flex;gap:30px}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+  .brand{
+    display:flex;align-items:center;gap:12px;
+    font-family:var(--serif);font-weight:500;font-size:1.2rem;
+    color:var(--ink);text-decoration:none;
+  }
+  .mark{display:flex;align-items:flex-end;gap:4px}
+  .mark i{display:block;width:13px;height:13px}
+  .mark .c{border-radius:50%}
+  .mark .t{clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .navlinks{display:flex;gap:6px}
   .navlinks a{
-    color:var(--ink-dim);text-decoration:none;font-size:.86rem;font-weight:500;
-    position:relative;transition:color .25s;
+    color:var(--ink);text-decoration:none;
+    font-size:.76rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    padding:8px 10px;
   }
-  .navlinks a:after{
-    content:'';position:absolute;left:0;bottom:-4px;height:1.5px;width:0;
-    background:var(--accent);transition:width .28s ease;
+  .navlinks a:hover{background:var(--hl,linear-gradient(var(--sun),var(--sun))) 50% 78%/calc(100% - 16px) 7px no-repeat}
+  @media(max-width:640px){
+    .nav-inner{flex-wrap:wrap;gap:4px;padding-top:10px;padding-bottom:6px}
+    .navlinks{width:calc(100% + 16px);margin:0 -8px;justify-content:space-between;gap:0}
+    .navlinks a{padding:6px 8px;font-size:.7rem;letter-spacing:.1em}
   }
-  .navlinks a:hover{color:var(--ink)}
-  .navlinks a:hover:after{width:100%}
-  @media(max-width:560px){.navlinks{gap:18px}.navlinks a{font-size:.8rem}}
 
   /* hero */
-  header{padding:120px 0 90px}
+  header{position:relative;isolation:isolate;padding:110px 0 120px}
+  .hero-paint{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+  .hero{max-width:var(--measure)}
   .eyebrow{
-    font-family:'JetBrains Mono',monospace;font-size:.78rem;
-    color:var(--accent);letter-spacing:1px;margin-bottom:22px;
+    display:flex;align-items:center;gap:12px;
+    font-size:.76rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ultra);margin-bottom:26px;
   }
+  .eyebrow i{width:12px;height:12px;border-radius:50%;flex:none}
   h1{
-    font-family:'Fraunces',serif;font-weight:600;
-    font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.05;
-    letter-spacing:-1px;margin-bottom:8px;
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(3rem,9vw,6.6rem);line-height:1;letter-spacing:-.01em;white-space:nowrap;
+    margin-bottom:28px;
   }
   .type-line{
-    font-family:'Fraunces',serif;font-weight:500;
-    font-size:clamp(1.3rem,3.6vw,2rem);
-    color:var(--ink-dim);min-height:1.4em;margin-bottom:30px;
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(1.25rem,2.6vw,1.7rem);color:var(--ink-dim);
+    min-height:1.5em;margin-bottom:24px;
   }
-  .type-line .typed{color:var(--ink)}
   .caret{
-    display:inline-block;width:2px;height:1em;background:var(--accent);
-    margin-left:3px;transform:translateY(3px);animation:blink 1s steps(1) infinite;
+    display:inline-block;width:2px;height:1em;background:var(--madder);
+    margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite;
   }
   @keyframes blink{50%{opacity:0}}
-  .lede{max-width:600px;color:var(--ink-dim);font-size:1.05rem;margin-bottom:34px}
-  .lede strong{color:var(--ink);font-weight:600}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:11px 20px;border-radius:var(--r);font-size:.9rem;font-weight:500;
-    text-decoration:none;transition:all .25s;
+  .lede{font-size:1.1rem;color:var(--ink-dim);margin-bottom:38px}
+  .lede strong{
+    color:var(--ink);font-weight:600;
+    background:var(--hl,linear-gradient(var(--sun),var(--sun))) 0 88%/100% .5em no-repeat;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
   }
-  .btn-primary{background:var(--accent);color:#0e1014}
-  .btn-primary:hover{background:#fff;transform:translateY(-2px)}
-  .btn-ghost{border:1px solid var(--line);color:var(--ink-dim)}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px)}
+  .lede a{color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--ultra);transition:color .2s}
+  .lede a:hover{color:var(--ultra)}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 24px;border:1.5px solid var(--ink);
+    font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(43,47,74,.6)}
+  .btn-primary{color:#fff;border-color:transparent}
+  .email{display:inline-block;margin:-12px 0 30px;font-size:1rem;letter-spacing:.02em;color:var(--ink-dim);text-decoration:none;transition:color .2s}
+  .email:hover{color:var(--ultra)}
+  @media(max-width:640px){
+    header{padding:64px 0 76px}
+    .type-line{min-height:3em}
+  }
+
+  /* painted palette strip and brush rules */
+  .band{height:14px}
+  [data-paint="band"]{background-image:linear-gradient(90deg,var(--sun),var(--rose),var(--lilac),var(--sky),var(--sage))}
+  .rule{height:10px}
+  [data-paint="rule"]{background-image:linear-gradient(var(--line),var(--line));background-position:center;background-size:100% 1px}
 
   /* sections */
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  .sec-label{
-    font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:1.5px;
-    color:var(--ink-faint);text-transform:uppercase;margin-bottom:28px;
+  section{padding:80px 0;scroll-margin-top:68px}
+  .sec{display:grid;grid-template-columns:200px 1fr;gap:56px}
+  .sec > :last-child{max-width:var(--measure)}
+  .sec-head{position:sticky;top:110px;align-self:start}
+  .sec-num{
+    width:92px;height:92px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--ink);
   }
-  .sec-label span{color:var(--accent)}
-  h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.6rem;margin-bottom:18px}
-  p.body{color:var(--ink-dim);max-width:640px;margin-bottom:14px}
-  p.body a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border .2s}
-  p.body a:hover{border-color:var(--accent)}
+  .n1{border-radius:50%}
+  .n3{clip-path:polygon(50% 0,100% 100%,0 100%);align-items:flex-end;padding-bottom:6px}
+  .sec-label{margin-top:18px;font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+  h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05;
+    margin-bottom:24px;
+  }
+  p.body{color:var(--ink-dim);font-size:1.08rem;margin-bottom:16px}
+  @media(max-width:760px){
+    section{padding:60px 0;scroll-margin-top:84px}
+    .sec{grid-template-columns:1fr;gap:26px}
+    .sec-head{position:static;display:flex;align-items:center;gap:18px}
+    .sec-num{width:62px;height:62px;font-size:1.4rem}
+    .n3{padding-bottom:3px}
+    .sec-label{margin-top:0}
+  }
 
-  /* research tags */
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .tag{
-    font-size:.82rem;padding:7px 14px;border-radius:100px;
-    background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-dim);
-    transition:all .25s;
+  /* recent news */
+  .sub{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:44px 0 14px}
+  .news{list-style:none;border-top:1px solid var(--line)}
+  .news li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .news time{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ultra);padding-top:4px}
+  .news span{color:var(--ink-dim)}
+  .news a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ultra);transition:color .2s}
+  .news a:hover{color:var(--ultra)}
+  .news-media{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+  .news-media.three{grid-template-columns:repeat(3,1fr);gap:8px}
+  .news-media figure{margin:0}
+  .news-media video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line);image-rendering:pixelated}
+  .news-media figcaption{margin-top:6px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+  @media(max-width:640px){.news li{grid-template-columns:1fr;gap:2px}}
+
+  /* research themes */
+  .themes{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(1.15rem,2.1vw,1.4rem);line-height:1.5;color:var(--ink);
+    margin:22px 0 4px;
   }
-  .tag:hover{border-color:var(--accent-deep);color:var(--ink);transform:translateY(-2px)}
+  .themes span{white-space:nowrap}
+  .themes i{color:var(--madder);font-style:normal;margin:0 .2em}
 
   /* publications */
+  .publist{margin-top:12px;border-top:1px solid var(--line)}
   .pub{
-    display:block;padding:24px 0;border-bottom:1px solid var(--line);
-    text-decoration:none;color:inherit;position:relative;
-    transition:padding-left .3s;
+    position:relative;padding:28px 24px 28px 40px;
+    border-bottom:1px solid var(--line);transition:background-color .25s;
   }
-  .pub:hover{padding-left:14px}
-  .pub:before{
-    content:'';position:absolute;left:0;top:50%;height:0;width:2px;
-    background:var(--accent);transition:height .3s;transform:translateY(-50%);
+  .pub-bar{position:absolute;left:0;top:20px;bottom:20px;width:10px;transition:width .25s}
+  .pub:hover{background-color:rgba(255,255,255,.4)}
+  .pub:hover .pub-bar{width:16px}
+  .pub-venue{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ultra);margin-bottom:8px}
+  .pub-title{
+    display:block;font-family:var(--serif);font-size:clamp(1.2rem,2.1vw,1.4rem);font-weight:500;
+    line-height:1.2;margin-bottom:8px;color:var(--ink);text-decoration:none;transition:color .2s;
   }
-  .pub:hover:before{height:60%}
-  .pub-venue{
-    font-family:'JetBrains Mono',monospace;font-size:.74rem;
-    color:var(--accent);letter-spacing:.5px;margin-bottom:7px;
-  }
-  .pub-title{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;margin-bottom:6px;line-height:1.35}
-  .pub-authors{font-size:.88rem;color:var(--ink-dim)}
+  .pub-title:hover{color:var(--ultra)}
+  .pub-authors{font-size:.95rem;color:var(--ink-dim)}
   .pub-authors b{color:var(--ink);font-weight:600}
-  .pub-links{margin-top:10px;display:flex;gap:14px}
-  .pub-links span{
-    font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-faint);
-    border:1px solid var(--line);padding:3px 9px;border-radius:5px;transition:all .2s;
+  .pub-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .pub-links a{
+    font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;
+    border:1px solid var(--line);padding:3px 10px;transition:border-color .2s,color .2s;
   }
-  .pub:hover .pub-links span{border-color:var(--accent-deep);color:var(--ink-dim)}
+  .pub:hover .pub-links a{border-color:var(--ink)}
+  .pub-links a:hover{color:var(--ultra);border-color:var(--ultra)}
+  @media(max-width:640px){
+    .pub{padding:24px 16px 24px 26px}
+    .pub-bar{width:6px}
+  }
 
   /* contact */
-  .contact-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
   .contact-grid a{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:13px 18px;border:1px solid var(--line);border-radius:var(--r);
-    text-decoration:none;color:var(--ink-dim);font-size:.9rem;transition:all .25s;
+    display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+    min-height:150px;padding:18px;text-decoration:none;color:var(--ink);
+    font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    transition:transform .25s,box-shadow .25s;
   }
-  .contact-grid a:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px)}
+  .contact-grid a.on-dark{color:#fff}
+  .contact-grid a:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px rgba(43,47,74,.6)}
+  .contact-grid .arr{font-size:1.8rem;font-weight:400;letter-spacing:0;line-height:1;align-self:flex-end;transition:transform .25s}
+  .contact-grid a:hover .arr{transform:translate(4px,-4px)}
+  @media(max-width:760px){
+    .contact-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .contact-grid a{min-height:110px}
+    .contact-grid a:first-child{grid-column:span 2}
+  }
 
-  footer{padding:40px 0 60px;border-top:1px solid var(--line)}
-  footer p{font-size:.8rem;color:var(--ink-faint);font-family:'JetBrains Mono',monospace}
+  footer{color:var(--canvas);padding:40px 0;margin-top:24px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer p{font-size:.76rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 
   /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
     .caret{animation:none}
   }
 </style>
 </head>
 <body>
-<div class="ambient"></div>
 
 <nav>
-  <div class="wrap">
-    <div class="brand">Zihao Guo</div>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i class="c" data-paint="rose"></i><i data-paint="sky"></i><i class="t" data-paint="sun"></i></span>Zihao Guo</a>
     <div class="navlinks">
       <a href="#about">About</a>
-      <a href="#research">Research</a>
       <a href="#pubs">Publications</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<header>
+<header id="top">
+  <canvas class="hero-paint" data-paint="light" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow reveal">PhD Student · King's College London</div>
-    <h1 class="reveal">Zihao Guo</h1>
-    <div class="type-line"><span class="typed" id="typed"></span><span class="caret"></span></div>
-    <p class="lede reveal">I work on <strong>safe multi-agent reinforcement learning</strong>, hierarchical control, and cooperative AI — building agents that stay safe while learning to coordinate. Based in the Cooperative AI Lab, supervised by Dr. Yali Du.</p>
-    <div class="cta-row reveal">
-      <a class="btn btn-primary" href="#pubs">View publications →</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    <div class="hero">
+      <div class="eyebrow reveal"><i data-paint="sun"></i>PhD Student · King's College London</div>
+      <h1 class="reveal">Zihao Guo</h1>
+      <a class="email reveal" href="mailto:zihao.1.guo@kcl.ac.uk">zihao.1.guo@kcl.ac.uk</a>
+      <div class="type-line"><span class="typed" id="typed"></span><span class="caret"></span></div>
+      <p class="lede reveal">I work on <strong>multi-agent systems</strong>, with a focus on safe reinforcement learning, hierarchical control, and cooperative AI — building agents that stay safe while learning to coordinate. Based in the <a href="https://coopai.kcl.ac.uk/" target="_blank" rel="noopener">Cooperative AI Lab</a>, supervised by <a href="https://yalidu.github.io/" target="_blank" rel="noopener">Dr. Yali Du</a>, and working closely with <a href="https://www.jzleibo.com/" target="_blank" rel="noopener">Dr. Joel Z. Leibo</a>.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="#pubs" data-paint="ultra">View publications →</a>
+      </div>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <div class="sec-label reveal"><span>01</span> / About</div>
-    <h2 class="reveal">Research at the intersection of control and learning</h2>
-    <p class="body reveal">I'm a PhD student in the Department of Informatics at King's College London, working in the Cooperative AI Lab. My research asks how teams of agents can learn to cooperate without sacrificing safety — combining the rigor of control theory with the flexibility of deep reinforcement learning.</p>
-    <p class="body reveal">I'm particularly drawn to game theory, social dilemmas, and hierarchical methods that give formal safety guarantees under realistic assumptions. I collaborate with researchers across King's, Google DeepMind, and NYU.</p>
-  </div>
-</section>
+<div class="band" data-paint="band" aria-hidden="true"></div>
 
-<section id="research">
-  <div class="wrap">
-    <div class="sec-label reveal"><span>02</span> / Research</div>
-    <h2 class="reveal">What I think about</h2>
-    <p class="body reveal">My work spans hierarchical safe MARL, constraint-manifold control, and the equilibrium problems that arise when decentralized agents must decide who yields. Recurring themes:</p>
-    <div class="tags reveal">
-      <div class="tag">Multi-Agent RL</div>
-      <div class="tag">Safe Control</div>
-      <div class="tag">Hierarchical Planning</div>
-      <div class="tag">Cooperative AI</div>
-      <div class="tag">Social Dilemmas</div>
-      <div class="tag">Game Theory</div>
-      <div class="tag">Constraint Manifolds</div>
-      <div class="tag">Theory of Mind</div>
+<section id="about">
+  <div class="wrap sec">
+    <div class="sec-head reveal">
+      <div class="sec-num n1" data-paint="rose">01</div>
+      <div class="sec-label">About</div>
+    </div>
+    <div>
+      <h2 class="reveal">Research at the intersection of control and learning</h2>
+      <p class="body reveal">I'm a PhD student in the Department of Informatics at King's College London, working in the Cooperative AI Lab. My research asks how teams of agents can learn to cooperate without sacrificing safety — combining the rigor of control theory with the flexibility of deep reinforcement learning.</p>
+      <p class="body reveal">I'm particularly drawn to hierarchical safe MARL, constraint-manifold control, and the equilibrium problems that arise when decentralized agents must decide who yields — methods that give formal safety guarantees under realistic assumptions. I collaborate with researchers across King's, Google DeepMind, and UC Berkeley.</p>
+      <p class="themes reveal"><span>Multi-Agent RL</span> <i>·</i> <span>Safe Control</span> <i>·</i> <span>Hierarchical Planning</span> <i>·</i> <span>Cooperative AI</span> <i>·</i> <span>Social Dilemmas</span> <i>·</i> <span>Game Theory</span> <i>·</i> <span>Constraint Manifolds</span> <i>·</i> <span>Theory of Mind</span></p>
+      <h3 class="sub reveal">Recently</h3>
+      <ul class="news reveal">
+        <li><time>Now</time><span>Working with <a href="https://softmax.com/" target="_blank" rel="noopener">Softmax</a> to prepare a competition built on <a href="https://softmax.com/socialjax" target="_blank" rel="noopener">SocialJax</a> tasks.</span></li>
+        <li><time>Nov 2026</time><span>3rd place in Track 3 (Egocentric: video → policy) of the NVIDIA <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener">Video-to-Data (V2D) Challenge</a> at CoRL&nbsp;2026.
+          <span class="news-media three">
+            <figure><video src="assets/v2d-rollout-1.mp4" autoplay muted loop playsinline aria-label="Policy rollout 1 from the V2D Challenge"></video></figure>
+            <figure><video src="assets/v2d-rollout-2.mp4" autoplay muted loop playsinline aria-label="Policy rollout 2 from the V2D Challenge"></video></figure>
+            <figure><video src="assets/v2d-rollout-3.mp4" autoplay muted loop playsinline aria-label="Policy rollout 3 from the V2D Challenge"></video></figure>
+          </span>
+        </span></li>
+        <li><time>Oct 2026</time><span>Released <a href="https://cooperativex.github.io/OpenSocialJax/" target="_blank" rel="noopener">OpenSocialJax</a>, an environment suite for testing how agents adapt to unfamiliar dynamics in sequential social dilemmas.
+          <span class="news-media">
+            <figure><video src="assets/opensocialjax-cleanup.mp4" autoplay muted loop playsinline aria-label="Replay of agents in OpenCleanup"></video><figcaption>OpenCleanup</figcaption></figure>
+            <figure><video src="assets/opensocialjax-harvest.mp4" autoplay muted loop playsinline aria-label="Replay of agents in OpenHarvest"></video><figcaption>OpenHarvest</figcaption></figure>
+          </span>
+        </span></li>
+      </ul>
     </div>
   </div>
 </section>
+
+<div class="wrap" aria-hidden="true"><div class="rule" data-paint="rule"></div></div>
 
 <section id="pubs">
-  <div class="wrap">
-    <div class="sec-label reveal"><span>03</span> / Publications</div>
-    <h2 class="reveal">Selected work</h2>
-    <div id="publist"></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="sec-label reveal"><span>04</span> / Contact</div>
-    <h2 class="reveal">Let's talk</h2>
-    <p class="body reveal">Open to collaboration on safe MARL, cooperative AI, and related topics. The fastest way to reach me is email.</p>
-    <div class="contact-grid reveal">
-      <a href="mailto:zihao.guo@kcl.ac.uk">✉ Email</a>
-      <a href="#">🎓 Google Scholar</a>
-      <a href="#">💻 GitHub</a>
-      <a href="#">📄 CV</a>
-      <a href="#">𝕏 Twitter</a>
+  <div class="wrap sec">
+    <div class="sec-head reveal">
+      <div class="sec-num n2" data-paint="sky">02</div>
+      <div class="sec-label">Publications</div>
+    </div>
+    <div>
+      <h2 class="reveal">Selected work</h2>
+      <div class="publist" id="publist"></div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
+<div class="wrap" aria-hidden="true"><div class="rule" data-paint="rule"></div></div>
+
+<section id="contact">
+  <div class="wrap sec">
+    <div class="sec-head reveal">
+      <div class="sec-num n3" data-paint="sun">03</div>
+      <div class="sec-label">Contact</div>
+    </div>
+    <div>
+      <h2 class="reveal">Let's talk</h2>
+      <p class="body reveal">Open to collaboration on multi-agent systems, safe reinforcement learning, and cooperative AI. The fastest way to reach me is email.</p>
+      <div class="contact-grid reveal">
+        <a class="on-dark" href="mailto:zihao.1.guo@kcl.ac.uk" data-paint="ultra">Email<span class="arr">↗</span></a>
+        <a href="https://scholar.google.co.uk/citations?user=uL1VxJMAAAAJ" target="_blank" rel="noopener" data-paint="sky">Google Scholar<span class="arr">↗</span></a>
+        <a href="https://github.com/ZzzihaoGuo" target="_blank" rel="noopener" data-paint="sage">GitHub<span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-paint="night">
+  <div class="wrap foot">
     <p>© 2026 Zihao Guo · Built with care in London</p>
+    <span class="mark" aria-hidden="true"><i class="c" data-paint="rose"></i><i data-paint="sky"></i><i class="t" data-paint="sun"></i></span>
   </div>
 </footer>
 
@@ -276,38 +382,140 @@
   }
 
   // ---- publications ----
+  const me = 'Z. Guo';
   const pubs = [
     {
+      venue:"arXiv 2026",
+      title:"OpenSocialJax: Evaluating Social Adaptation in Sequential Social Dilemmas with Open-Ended Environmental Dynamics",
+      authors:"Z. Guo, M. Fang, J. Z. Leibo, Y. Du",
+      links:[["arXiv","https://arxiv.org/abs/2610.13710"],["Code","https://github.com/cooperativex/OpenSocialJax"],["Project page","https://cooperativex.github.io/OpenSocialJax/"]]
+    },
+    {
+      venue:"arXiv 2026",
+      title:"Safe and Generalizable Hierarchical Multi-Agent RL via Constraint Manifold Control",
+      authors:"Z. Guo, J. Zhao, L. Li, H. Liang, G. Loianno, Y. Du",
+      links:[["arXiv","https://arxiv.org/abs/2606.24010"]]
+    },
+    {
       venue:"ICLR 2026",
-      title:"SocialJax: A GPU-Accelerated Benchmark for Social Dilemmas",
-      authors:[["Zihao Guo"],"and collaborators"],
-      links:["Paper","Code","Poster"]
+      title:"SocialJax: An Evaluation Suite for Multi-Agent Reinforcement Learning in Sequential Social Dilemmas",
+      authors:"Z. Guo, S. Shi, R. Willis, T. Tomilin, J. Z. Leibo, Y. Du",
+      links:[["Paper","https://arxiv.org/abs/2503.14576"],["Code","https://github.com/cooperativex/SocialJax"]]
     },
     {
-      venue:"NeurIPS 2026 · in submission",
-      title:"Hierarchical Manifold Multi-Agent PPO: Hard Safety Constraints under Mild Assumptions",
-      authors:[["Zihao Guo"],"Yali Du, et al."],
-      links:["arXiv","Code"]
-    },
-    {
-      venue:"COLM 2026 · under review",
-      title:"LegalToM: A Theory-of-Mind Benchmark from Supreme Court Oral Arguments",
-      authors:[["Zihao Guo"],"et al."],
-      links:["Paper","Data"]
+      venue:"AAMAS 2025 · Extended abstract",
+      title:"Integrating Large Language Models with Reinforcement Learning for Generalization in Strategic Card Games",
+      authors:"W. Xia, M. Fang, Z. Guo, Y. Du, B. Xu",
+      links:[["Paper","https://aamas.csc.liv.ac.uk/Proceedings/aamas2025/pdfs/p2795.pdf"]]
     }
   ];
+  const barColours = ['rose','sky','sun','sage'];
+  const ext = 'target="_blank" rel="noopener"';
   const list = document.getElementById('publist');
-  pubs.forEach(pb=>{
-    const a=document.createElement('a');
-    a.className='pub reveal';a.href='#';
-    const authorHtml = pb.authors.map(x=>Array.isArray(x)?`<b>${x[0]}</b>`:x).join(', ');
-    a.innerHTML=`
+  pubs.forEach((pb,i)=>{
+    const item=document.createElement('article');
+    item.className='pub reveal';
+    item.innerHTML=`
+      <span class="pub-bar" data-paint="${barColours[i%barColours.length]}" data-dir="v"></span>
       <div class="pub-venue">${pb.venue}</div>
-      <div class="pub-title">${pb.title}</div>
-      <div class="pub-authors">${authorHtml}</div>
-      <div class="pub-links">${pb.links.map(l=>`<span>${l}</span>`).join('')}</div>`;
-    list.appendChild(a);
+      <a class="pub-title" href="${pb.links[0][1]}" ${ext}>${pb.title}</a>
+      <div class="pub-authors">${pb.authors.replace(me,`<b>${me}</b>`)}</div>
+      <div class="pub-links">${pb.links.map(([label,url])=>`<a href="${url}" ${ext}>${label} ↗</a>`).join('')}</div>`;
+    list.appendChild(item);
   });
+
+  // ---- brushwork: paint every [data-paint] surface with short strokes of broken colour ----
+  const Paint=(()=>{
+    const rnd=(a,b)=>a+Math.random()*(b-a), pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+    // each colour is a handful of neighbouring hues, the way the impressionists broke up a tone
+    const P={
+      rose:  [[356,62,74],[6,66,72],[345,52,76],[16,70,76],[330,40,78]],
+      sky:   [[208,58,72],[200,55,66],[218,50,76],[190,45,72],[232,40,74]],
+      sun:   [[44,85,66],[48,90,72],[38,85,62],[54,80,74],[30,80,68]],
+      sage:  [[140,24,66],[150,28,60],[120,22,68],[165,30,62],[95,25,70]],
+      lilac: [[262,34,74],[270,30,68],[250,35,76],[285,28,72],[235,30,74]],
+      peach: [[24,80,78],[16,75,80],[32,85,76]],
+      ultra: [[226,52,38],[232,48,44],[220,56,34],[245,40,42],[210,52,40]],
+      madder:[[8,62,46],[2,58,42],[14,68,50],[352,52,46],[20,70,48]],
+      night: [[235,32,19],[245,28,23],[225,36,21],[260,24,25],[212,34,23]]
+    };
+    const hsla=([h,s,l],a,dl=0)=>`hsla(${(h+rnd(-3,3)).toFixed(0)},${s}%,${(l+dl+rnd(-3,3)).toFixed(0)}%,${a.toFixed(2)})`;
+    const dab=(x,px,py,ang,len,wid,col)=>{
+      const dx=Math.cos(ang)*len/2, dy=Math.sin(ang)*len/2;
+      x.strokeStyle=col; x.lineWidth=wid; x.lineCap='round';
+      x.beginPath(); x.moveTo(px-dx,py-dy); x.lineTo(px+dx,py+dy); x.stroke();
+    };
+    function canvas(w,h,c=document.createElement('canvas')){
+      const dpr=Math.min(2,window.devicePixelRatio||1);
+      c.width=Math.max(1,Math.round(w*dpr)); c.height=Math.max(1,Math.round(h*dpr));
+      const x=c.getContext('2d'); x.scale(dpr,dpr);
+      return [c,x];
+    }
+
+    // a flat surface: solid underpainting, then strokes laid roughly along one direction
+    function fill(w,h,pal,{dir=0,dl=0,alpha=[.3,.55]}={}){
+      const [c,x]=canvas(w,h), [bh,bs,bl]=pal[0];
+      x.fillStyle=`hsl(${bh},${bs}%,${bl+dl}%)`; x.fillRect(0,0,w,h);
+      const s=Math.min(1,Math.max(.45,Math.min(w,h)/60));
+      for(let i=0,n=Math.ceil(w*h/90)+4;i<n;i++)
+        dab(x,rnd(-4,w+4),rnd(-4,h+4),dir+rnd(-.2,.2),rnd(12,24)*s,rnd(4,8)*s,hsla(pick(pal),rnd(...alpha),dl));
+      return c;
+    }
+    // a ragged band, like one loaded brush pulled across
+    function band(w,h,palAt,alpha=[.45,.8]){
+      const [c,x]=canvas(w,h), s=Math.min(1,h/16);
+      for(let i=0,n=Math.ceil(w*h/30);i<n;i++){
+        const px=rnd(0,w), py=h/2+(Math.random()+Math.random()-1)*h*.32;
+        dab(x,px,py,rnd(-.12,.12),rnd(10,26),rnd(2.5,5)*s,hsla(pick(palAt(px/w)),rnd(...alpha)));
+      }
+      return c;
+    }
+    // the hero: one soft patch of warm light in the upper right, fading out before the text
+    function light(w,h,el){
+      const [c,x]=canvas(w,h,el), lx=w*.86, ly=h*.18, R=Math.min(w*.42,520);
+      const warm=P.sun.concat(P.peach);
+      for(let i=0,n=Math.ceil(R*R/45);i<n;i++){
+        const r=R*Math.sqrt(Math.random()), t=rnd(0,Math.PI*2), px=lx+r*Math.cos(t), py=ly+r*Math.sin(t), d=r/R;
+        dab(x,px,py,rnd(-.25,.25),rnd(14,26),rnd(5,9),hsla(pick(warm),.04+.3*(1-d)*(1-d),4));
+      }
+      return c;
+    }
+    const url=c=>`url(${c.toDataURL()})`;
+    const strip=[P.sun,P.peach,P.rose,P.lilac,P.sky,P.sage];
+    const presets={
+      band:(w,h)=>band(w,h,t=>strip[Math.max(0,Math.min(5,Math.floor(t*6+rnd(-.4,.4))))]),
+      rule:(w,h)=>band(w,h,()=>P.lilac,[.18,.38])
+    };
+    function surface(el){
+      const w=el.offsetWidth, h=el.offsetHeight, name=el.dataset.paint;
+      if(!w||!h) return;
+      if(name==='light'){ light(w,h,el); return; }
+      const c=presets[name] ? presets[name](w,h) : fill(w,h,P[name],{dir:el.dataset.dir==='v'?Math.PI/2:0});
+      el.style.backgroundImage=url(c); el.style.backgroundSize='100% 100%';
+    }
+    function hover(el){
+      const w=el.offsetWidth, h=el.offsetHeight;
+      if(w&&h) el.style.setProperty('--hover-paint',url(fill(w,h,P[el.dataset.hoverPaint],{dl:16,alpha:[.35,.6]})));
+    }
+    function all(){
+      document.documentElement.style.setProperty('--hl',url(band(240,24,()=>P.sun,[.5,.85])));
+      document.querySelectorAll('[data-paint]').forEach(surface);
+      document.querySelectorAll('[data-hover-paint]').forEach(hover);
+    }
+    return {all};
+  })();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>Paint.all());
+  let paintedWidth=window.innerWidth, repaint;
+  window.addEventListener('resize',()=>{
+    clearTimeout(repaint);
+    repaint=setTimeout(()=>{
+      if(Math.abs(window.innerWidth-paintedWidth)<40) return;
+      paintedWidth=window.innerWidth; Paint.all();
+    },250);
+  });
+
+  // ---- replays: respect reduced motion ----
+  if(reduce) document.querySelectorAll('.news-media video').forEach(v=>{ v.removeAttribute('autoplay'); v.pause(); v.controls=true; });
 
   // ---- scroll reveal ----
   const io=new IntersectionObserver((entries)=>{
