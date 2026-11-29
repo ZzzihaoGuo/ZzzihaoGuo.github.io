@@ -196,12 +196,9 @@
   }
   .recent-grid.at-end{-webkit-mask-image:none;mask-image:none}
   .recent-grid:focus-visible{outline:2px solid var(--ultra);outline-offset:4px}
-  .rc{flex:0 0 min(300px,78vw);scroll-snap-align:start}
-  .rc-media{aspect-ratio:16/10;overflow:hidden;background:var(--line);margin-bottom:14px}
-  .rc-media video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-  .rc-media video[hidden]{display:none}
-  .rc-tile{display:flex;align-items:flex-end;padding:16px 18px}
-  .rc-tile span{font-family:var(--serif);font-size:1.5rem;font-weight:500;line-height:1.1;color:var(--ink)}
+  .rc{flex:0 0 min(320px,82vw);scroll-snap-align:start}
+  .rc-clips{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;align-items:start;margin-top:12px}
+  .rc-clips video{display:block;width:100%;height:auto;background:var(--line);image-rendering:pixelated}
   .rc time{display:block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ultra);margin-bottom:4px}
   .rc p{font-size:.95rem;line-height:1.55;color:var(--ink-dim)}
   .rc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ultra);transition:color .2s}
@@ -312,19 +309,18 @@
       </div>
       <div class="recent-grid" tabindex="0">
         <article class="rc">
-          <div class="rc-media rc-tile" data-paint="lilac"><span>SocialJax<br>× Softmax</span></div>
           <time>Now</time>
           <p>Working with <a href="https://softmax.com/" target="_blank" rel="noopener">Softmax</a> on a competition built on <a href="https://softmax.com/socialjax" target="_blank" rel="noopener">SocialJax</a> tasks.</p>
         </article>
         <article class="rc">
-          <div class="rc-media rc-stack" role="img" aria-label="Policy rollouts from the V2D Challenge"><video src="assets/v2d-rollout-1.mp4" muted playsinline autoplay></video><video src="assets/v2d-rollout-2.mp4" muted playsinline preload="auto" hidden></video><video src="assets/v2d-rollout-3.mp4" muted playsinline preload="auto" hidden></video></div>
           <time>Nov 2026</time>
           <p>3rd place in Track 3 (egocentric video → policy) of the NVIDIA <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener">V2D Challenge</a> at CoRL&nbsp;2026.</p>
+          <div class="rc-clips" style="--n:3"><video src="assets/v2d-rollout-1.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 1"></video><video src="assets/v2d-rollout-2.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 2"></video><video src="assets/v2d-rollout-3.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 3"></video></div>
         </article>
         <article class="rc">
-          <div class="rc-media rc-stack" role="img" aria-label="Replays of agents in OpenCleanup and OpenHarvest"><video src="assets/opensocialjax-cleanup.mp4" muted playsinline autoplay></video><video src="assets/opensocialjax-harvest.mp4" muted playsinline preload="auto" hidden></video></div>
           <time>Oct 2026</time>
           <p>Released <a href="https://cooperativex.github.io/OpenSocialJax/" target="_blank" rel="noopener">OpenSocialJax</a>, a suite for testing how agents adapt to unfamiliar social dilemmas.</p>
+          <div class="rc-clips" style="--n:2"><video src="assets/opensocialjax-cleanup.mp4" autoplay muted loop playsinline aria-label="Agents in OpenCleanup"></video><video src="assets/opensocialjax-harvest.mp4" autoplay muted loop playsinline aria-label="Agents in OpenHarvest"></video></div>
         </article>
       </div>
     </section>
@@ -527,19 +523,8 @@
     },250);
   });
 
-  // ---- recent cards: each card's clips are stacked; show and play them in turn ----
-  document.querySelectorAll('.rc-stack').forEach(box=>{
-    const clips=[...box.querySelectorAll('video')];
-    if(reduce){ clips.forEach((v,k)=>{ v.removeAttribute('autoplay'); v.pause(); v.controls=k===0; v.hidden=k!==0; }); return; }
-    let i=0;
-    const next=()=>{
-      clips[i].pause(); clips[i].hidden=true;
-      i=(i+1)%clips.length;
-      const v=clips[i]; v.hidden=false; v.currentTime=0; v.play().catch(()=>{});
-    };
-    // some clips stall a frame short of their reported duration, so don't rely on 'ended' alone
-    clips.forEach((v,k)=>v.addEventListener('timeupdate',()=>{ if(k===i && v.duration && v.currentTime>=v.duration-.3) next(); }));
-  });
+  // ---- recent clips: respect reduced motion ----
+  if(reduce) document.querySelectorAll('.rc-clips video').forEach(v=>{ v.removeAttribute('autoplay'); v.pause(); v.controls=true; });
 
   // ---- recent row: arrow buttons + end state ----
   document.querySelectorAll('.recent').forEach(r=>{
