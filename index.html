@@ -76,8 +76,9 @@
   .news li{display:grid;grid-template-columns:88px 1fr;gap:20px}
   .news li + li{margin-top:28px}
   .news time{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:3px}
-  .clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .clips video{display:block;height:84px;width:auto;background:var(--line)}
+  /* every row of clips spans the same total width; clips share it equally and keep their full frame */
+  .clips{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;align-items:start;max-width:440px;margin-top:12px}
+  .clips video{display:block;width:100%;height:auto;background:var(--line)}
 
   /* publications */
   .pubs{list-style:none}
@@ -98,7 +99,6 @@
     .intro{padding:52px 0 48px}
     section{grid-template-columns:1fr;gap:22px;padding:40px 0}
     .news li{grid-template-columns:1fr;gap:2px}
-    .clips video{height:72px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -140,7 +140,7 @@
           <time>Nov 2026</time>
           <div>
             3rd place in Track 3 (egocentric video → policy) of the NVIDIA <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener">V2D Challenge</a> at CoRL 2026.
-            <div class="clips">
+            <div class="clips" style="--n:3">
               <video src="assets/v2d-rollout-1.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 1"></video>
               <video src="assets/v2d-rollout-2.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 2"></video>
               <video src="assets/v2d-rollout-3.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 3"></video>
@@ -151,7 +151,7 @@
           <time>Oct 2026</time>
           <div>
             Released <a href="https://cooperativex.github.io/OpenSocialJax/" target="_blank" rel="noopener">OpenSocialJax</a>, an environment suite for testing how agents adapt to unfamiliar dynamics in sequential social dilemmas.
-            <div class="clips">
+            <div class="clips" style="--n:2">
               <video src="assets/opensocialjax-cleanup.mp4" autoplay muted loop playsinline aria-label="Agents in OpenCleanup"></video>
               <video src="assets/opensocialjax-harvest.mp4" autoplay muted loop playsinline aria-label="Agents in OpenHarvest"></video>
             </div>
