@@ -7,15 +7,16 @@
 <meta name="description" content="Zihao Guo — PhD student at King's College London working on multi-agent systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F6F1E7;
-    --ink:#2B2F4A;
-    --dim:#666A80;
-    --line:rgba(43,47,74,.14);
-    --accent:#34509E;
-    --serif:'Fraunces',Georgia,serif;
+    --bg:#F4F0E6;
+    --ink:#161616;
+    --dim:#5E5E5E;
+    --line:rgba(22,22,22,.14);
+    --red:#D42A1C;
+    --blue:#1E4FA6;
+    --yellow:#F2B705;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -24,60 +25,78 @@
     font-family:'Jost',sans-serif;font-size:17px;line-height:1.7;
     -webkit-font-smoothing:antialiased;
   }
-  ::selection{background:#F1C65B;color:var(--ink)}
+  ::selection{background:var(--yellow);color:var(--ink)}
   a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
-  a:hover{color:var(--accent);border-color:var(--accent)}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  a:hover{color:var(--blue);border-color:var(--blue)}
+  a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-  .page{max-width:720px;margin:0 auto;padding:0 24px}
+  /* the only colour on the page: a thin band of the three primaries */
+  .band{display:grid;grid-template-columns:5fr 2fr 3fr;height:6px}
+  .band i:nth-child(1){background:var(--red)}
+  .band i:nth-child(2){background:var(--yellow)}
+  .band i:nth-child(3){background:var(--blue)}
+
+  .page{max-width:880px;margin:0 auto;padding:0 28px}
+
+  /* basic shapes, used as markers */
+  .sh{display:inline-block;width:12px;height:12px;flex:none}
+  .sh.c{background:var(--red);border-radius:50%}
+  .sh.s{background:var(--blue)}
+  .sh.t{background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)}
 
   /* top bar */
-  .top{display:flex;justify-content:flex-end;align-items:baseline;padding:28px 0}
-  .top nav{display:flex;gap:22px;font-size:.9rem}
-  .top nav a{border:0;color:var(--dim)}
-  .top nav a:hover{color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  .mark{display:flex;gap:5px;border:0}
+  .top nav{display:flex;gap:24px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .top nav a{border:0;color:var(--ink)}
+  .top nav a:hover{color:var(--blue)}
 
   /* intro */
-  .intro{padding:72px 0 64px}
-  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,3.2rem);line-height:1.1;letter-spacing:-.01em}
-  .role{margin-top:10px;color:var(--dim)}
-  .intro p.lede{margin-top:28px;font-size:1.15rem;max-width:34em}
+  .intro{padding:80px 0 72px}
+  h1{font-weight:700;font-size:clamp(2.8rem,7vw,4.4rem);line-height:1;letter-spacing:-.03em}
+  .role{margin-top:14px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .intro p.lede{margin-top:30px;font-size:1.2rem;line-height:1.6;max-width:32em}
   .intro p.lede a{white-space:nowrap}
-  .links{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 22px}
+  .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 24px}
 
-  /* sections */
-  section{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+  /* sections: an asymmetric two-column grid — label and shape on the left, content on the right */
+  section{
+    display:grid;grid-template-columns:180px 1fr;gap:40px;
+    padding:52px 0;border-top:2px solid var(--ink);scroll-margin-top:16px;
+  }
   h2{
-    font-family:'Jost',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:26px;
+    display:flex;align-items:center;gap:12px;align-self:start;
+    font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
   }
   section p + p{margin-top:14px}
   .dim{color:var(--dim)}
 
   /* recently */
   .news{list-style:none}
-  .news li{display:grid;grid-template-columns:96px 1fr;gap:20px}
-  .news li + li{margin-top:26px}
-  .news time{color:var(--dim);font-size:.9rem;padding-top:2px}
+  .news li{display:grid;grid-template-columns:88px 1fr;gap:20px}
+  .news li + li{margin-top:28px}
+  .news time{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:3px}
   .clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .clips video{display:block;height:84px;width:auto;background:var(--line)}
 
   /* publications */
   .pubs{list-style:none}
-  .pubs li + li{margin-top:26px}
-  .pub-title{font-family:var(--serif);font-size:1.12rem;line-height:1.4;border:0}
-  .pub-title:hover{color:var(--accent)}
+  .pubs li + li{margin-top:28px}
+  .pub-title{font-size:1.08rem;font-weight:500;line-height:1.4;border:0}
+  .pub-title:hover{color:var(--blue)}
   .pub-authors{color:var(--dim);font-size:.95rem;margin-top:2px}
   .pub-authors b{color:var(--ink);font-weight:600}
-  .pub-meta{font-size:.9rem;margin-top:2px;color:var(--dim)}
-  .pub-meta a{margin-left:10px}
+  .pub-meta{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;color:var(--dim)}
+  .pub-meta a{margin-left:12px}
 
-  footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+  footer{display:flex;justify-content:space-between;align-items:center;padding:28px 0 48px;border-top:2px solid var(--ink);color:var(--dim);font-size:.8rem}
 
-  @media(max-width:560px){
+  @media(max-width:700px){
     body{font-size:16px}
-    .top nav{gap:14px}
-    .intro{padding:48px 0 44px}
+    .page{padding:0 18px}
+    .top nav{gap:14px;font-size:.7rem}
+    .intro{padding:52px 0 48px}
+    section{grid-template-columns:1fr;gap:22px;padding:40px 0}
     .news li{grid-template-columns:1fr;gap:2px}
     .clips video{height:72px}
   }
@@ -85,9 +104,11 @@
 </style>
 </head>
 <body>
+<div class="band" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="page">
 
   <header class="top">
+    <a class="mark" href="#" aria-label="Top"><span class="sh c"></span><span class="sh s"></span><span class="sh t"></span></a>
     <nav>
       <a href="#recently">Recently</a>
       <a href="#about">About</a>
@@ -108,49 +129,55 @@
   </div>
 
   <section id="recently">
-    <h2>Recently</h2>
-    <ul class="news">
-      <li>
-        <time>Now</time>
-        <div>Working with <a href="https://softmax.com/" target="_blank" rel="noopener">Softmax</a> on a competition built on <a href="https://softmax.com/socialjax" target="_blank" rel="noopener">SocialJax</a> tasks.</div>
-      </li>
-      <li>
-        <time>Nov 2026</time>
-        <div>
-          3rd place in Track 3 (egocentric video → policy) of the NVIDIA <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener">V2D Challenge</a> at CoRL 2026.
-          <div class="clips">
-            <video src="assets/v2d-rollout-1.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 1"></video>
-            <video src="assets/v2d-rollout-2.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 2"></video>
-            <video src="assets/v2d-rollout-3.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 3"></video>
+    <h2><span class="sh c"></span>Recently</h2>
+    <div>
+      <ul class="news">
+        <li>
+          <time>Now</time>
+          <div>Working with <a href="https://softmax.com/" target="_blank" rel="noopener">Softmax</a> on a competition built on <a href="https://softmax.com/socialjax" target="_blank" rel="noopener">SocialJax</a> tasks.</div>
+        </li>
+        <li>
+          <time>Nov 2026</time>
+          <div>
+            3rd place in Track 3 (egocentric video → policy) of the NVIDIA <a href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/" target="_blank" rel="noopener">V2D Challenge</a> at CoRL 2026.
+            <div class="clips">
+              <video src="assets/v2d-rollout-1.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 1"></video>
+              <video src="assets/v2d-rollout-2.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 2"></video>
+              <video src="assets/v2d-rollout-3.mp4" autoplay muted loop playsinline aria-label="V2D policy rollout 3"></video>
+            </div>
           </div>
-        </div>
-      </li>
-      <li>
-        <time>Oct 2026</time>
-        <div>
-          Released <a href="https://cooperativex.github.io/OpenSocialJax/" target="_blank" rel="noopener">OpenSocialJax</a>, an environment suite for testing how agents adapt to unfamiliar dynamics in sequential social dilemmas.
-          <div class="clips">
-            <video src="assets/opensocialjax-cleanup.mp4" autoplay muted loop playsinline aria-label="Agents in OpenCleanup"></video>
-            <video src="assets/opensocialjax-harvest.mp4" autoplay muted loop playsinline aria-label="Agents in OpenHarvest"></video>
+        </li>
+        <li>
+          <time>Oct 2026</time>
+          <div>
+            Released <a href="https://cooperativex.github.io/OpenSocialJax/" target="_blank" rel="noopener">OpenSocialJax</a>, an environment suite for testing how agents adapt to unfamiliar dynamics in sequential social dilemmas.
+            <div class="clips">
+              <video src="assets/opensocialjax-cleanup.mp4" autoplay muted loop playsinline aria-label="Agents in OpenCleanup"></video>
+              <video src="assets/opensocialjax-harvest.mp4" autoplay muted loop playsinline aria-label="Agents in OpenHarvest"></video>
+            </div>
           </div>
-        </div>
-      </li>
-    </ul>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section id="about">
-    <h2>About</h2>
-    <p>I'm a PhD student in the Department of Informatics at King's College London. My research asks how teams of agents can learn to cooperate without sacrificing safety — combining the rigor of control theory with the flexibility of deep reinforcement learning.</p>
-    <p>I'm particularly drawn to hierarchical safe MARL, constraint-manifold control, and the equilibrium problems that arise when decentralized agents must decide who yields. I collaborate with researchers across King's, Google DeepMind, and UC Berkeley.</p>
-    <p class="dim">Multi-Agent RL · Safe Control · Hierarchical Planning · Cooperative AI · Social Dilemmas · Game Theory · Constraint Manifolds · Theory of Mind</p>
+    <h2><span class="sh s"></span>About</h2>
+    <div>
+      <p>I'm a PhD student in the Department of Informatics at King's College London. My research asks how teams of agents can learn to cooperate without sacrificing safety — combining the rigor of control theory with the flexibility of deep reinforcement learning.</p>
+      <p>I'm particularly drawn to hierarchical safe MARL, constraint-manifold control, and the equilibrium problems that arise when decentralized agents must decide who yields. I collaborate with researchers across King's, Google DeepMind, and UC Berkeley.</p>
+      <p class="dim">Multi-Agent RL · Safe Control · Hierarchical Planning · Cooperative AI · Social Dilemmas · Game Theory · Constraint Manifolds · Theory of Mind</p>
+    </div>
   </section>
 
   <section id="publications">
-    <h2>Publications</h2>
-    <ul class="pubs" id="publist"></ul>
+    <h2><span class="sh t"></span>Publications</h2>
+    <div>
+      <ul class="pubs" id="publist"></ul>
+    </div>
   </section>
 
-  <footer>© 2026 Zihao Guo · London</footer>
+  <footer><span>© 2026 Zihao Guo · London</span><span class="mark" aria-hidden="true"><span class="sh c"></span><span class="sh s"></span><span class="sh t"></span></span></footer>
 
 </div>
 
