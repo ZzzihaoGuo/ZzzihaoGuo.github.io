@@ -90,10 +90,7 @@
   }
   .hero-paint{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
   .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;width:100%}
-  .now{
-    background:rgba(246,241,231,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-    border:1px solid var(--line);padding:22px 24px 8px;
-  }
+  .now{padding-top:4px}
   .now-title{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;margin:0 0 12px}
   .scroll-cue{
     position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
@@ -500,11 +497,11 @@
     }
     // the hero: one soft patch of warm light in the upper right, fading out before the text
     function light(w,h,el){
-      const [c,x]=canvas(w,h,el), lx=w*.86, ly=h*.18, R=Math.min(w*.42,520);
+      const [c,x]=canvas(w,h,el), lx=w*.9, ly=h*.06, R=Math.min(w*.46,580);
       const warm=P.sun.concat(P.peach);
       for(let i=0,n=Math.ceil(R*R/45);i<n;i++){
         const r=R*Math.sqrt(Math.random()), t=rnd(0,Math.PI*2), px=lx+r*Math.cos(t), py=ly+r*Math.sin(t), d=r/R;
-        dab(x,px,py,rnd(-.25,.25),rnd(14,26),rnd(5,9),hsla(pick(warm),.04+.3*(1-d)*(1-d),4));
+        dab(x,px,py,rnd(-.25,.25),rnd(14,26),rnd(5,9),hsla(pick(warm),.03+.24*(1-d)*(1-d),6));
       }
       return c;
     }
